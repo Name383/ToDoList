@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList.MainPage">
+
+    <!--прокручиваемый контейнер для списка задач-->
+    <ScrollView>
+        <VerticalStackLayout Spacing= "25">
+
+            <!--секция ввода новой задачи-->
+            <VerticalStackLayout  Padding="25,0" Spacing= "15">
+                <!--поле для ввода заголовка задачи-->
+                <Entry Placeholder="Заголовок задачи" Text="{Binding Task}"/>
+                <!--кнопка добавления задачи в списо-->
+                <Button Text="Добавить" Command="{Binding AddTask}" CommandParameter ="{Binding Task}"  WidthRequest="100" HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+
+            <!--список всех задач-->
+            <ListView x:Name="ToDoListView" ItemsSource="{Binding ToDoList}" >
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout Padding="30,0" Spacing= "15" Margin="15">
+                                <!--текст задачи с темнымм цветом-->
+                                <Label Text="{Binding Task}" FontSize="14" TextColor="Black" TextDecorations="{Binding TextDecorations}"/>
+                                <HorizontalStackLayout Spacing= "15">
+                                    <!--чекбокс+отмена выполнения(зачёркивание)-->
+                                    <CheckBox IsChecked="{Binding Complete}" />
+                                    <!--кнопка удаления задачи -->
+                                    <Button Text="Удалить" Command="{Binding Source={x:Reference Name=ToDoListView}, Path=BindingContext.RemoveTask}" WidthRequest="100" HorizontalOptions="End" CommandParameter="{Binding}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+        
+    </ScrollView>
+</ContentPage>
